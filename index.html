@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+  Vault Gallery PWA
+  This file defines the single‑page application used to present a controlled
+  gallery experience for photos and videos.  The UI and logic are defined
+  entirely in client side JavaScript in ``main.js`` and styled via
+  ``style.css``.  The app uses a service worker to cache its own assets so
+  that it can run completely offline after the first visit.
+-->
+<html lang="fa">
+<head>
+  <meta charset="utf‑8">
+  <meta name="viewport" content="width=device‑width,initial‑scale=1">
+  <meta name="theme‑color" content="#000000" />
+  <title>گالری امن</title>
+  <!-- Progressive Web App manifest -->
+  <link rel="manifest" href="./manifest.json">
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- App root.  All dynamic UI is injected inside this container by
+       ``main.js``.  Using a single container helps avoid accidental
+       navigation and simplifies handling of history/back events. -->
+  <div id="app"></div>
+  <!-- Main application logic -->
+  <script type="module" src="./main.js"></script>
+  <!-- Register service worker for offline support.  We register at the
+       bottom of the body to ensure it runs after the page has loaded. -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js');
+      });
+    }
+  </script>
+</body>
+</html>
